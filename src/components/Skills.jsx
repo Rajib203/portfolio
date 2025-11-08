@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Code,
   Server,
@@ -14,34 +14,139 @@ import {
   Box,
   Package,
   Laptop,
-  BadgeCent ,
+  BadgeCent,
   Database,
   Code2,
-  LayoutTemplate
-} from 'lucide-react';
-import { motion } from 'framer-motion';
+  LayoutTemplate,
+  NetworkIcon,
+  DatabaseIcon,
+} from "lucide-react";
+
+import { motion } from "framer-motion";
 
 const skills = [
-  { name: 'HTML5', percent: 95, type: 'Frontend', icon: <FileCode className="w-4 h-4 text-orange-500" />, stars: 5 },
-  { name: 'CSS3', percent: 90, type: 'Frontend', icon: <Paintbrush2 className="w-4 h-4 text-blue-500" />, stars: 5 },
-  { name: 'JavaScript', percent: 75, type: 'Frontend', icon: <Braces className="w-4 h-4 text-yellow-400" />, stars: 4 },
-  { name: 'ReactJS', percent: 80, type: 'Frontend', icon: <Atom className="w-4 h-4 text-cyan-400" />, stars: 4 },
-  { name: 'jQuery', percent: 70, type: 'Frontend', icon: <BadgePercent className="w-4 h-4 text-purple-400" />, stars: 3 },
-  { name: 'Tailwind CSS', percent: 85, type: 'Frontend', icon: <Paintbrush2 className="w-4 h-4 text-teal-300" />, stars: 4 },
-  { name: 'BootStrap', percent: 85, type: 'Frontend', icon: <LayoutTemplate className="w-4 h-4 text-teal-300" />, stars: 4 },
+  {
+    name: "HTML5",
+    percent: 95,
+    type: "Frontend",
+    icon: <FileCode className="w-4 h-4 text-orange-500" />,
+    stars: 5,
+  },
+  {
+    name: "CSS3",
+    percent: 90,
+    type: "Frontend",
+    icon: <Paintbrush2 className="w-4 h-4 text-blue-500" />,
+    stars: 5,
+  },
+  {
+    name: "JavaScript",
+    percent: 75,
+    type: "Frontend",
+    icon: <Braces className="w-4 h-4 text-yellow-400" />,
+    stars: 4,
+  },
+  {
+    name: "ReactJS",
+    percent: 80,
+    type: "Frontend",
+    icon: <Atom className="w-4 h-4 text-cyan-400" />,
+    stars: 4,
+  },
+  {
+    name: "jQuery",
+    percent: 70,
+    type: "Frontend",
+    icon: <BadgePercent className="w-4 h-4 text-purple-400" />,
+    stars: 3,
+  },
+  {
+    name: "Tailwind CSS",
+    percent: 85,
+    type: "Frontend",
+    icon: <Paintbrush2 className="w-4 h-4 text-teal-300" />,
+    stars: 4,
+  },
+  {
+    name: "BootStrap",
+    percent: 85,
+    type: "Frontend",
+    icon: <LayoutTemplate className="w-4 h-4 text-teal-300" />,
+    stars: 4,
+  },
 
+  {
+    name: "Node.js",
+    percent: 70,
+    type: "Backend",
+    icon: <Braces className="w-4 h-4 text-green-500" />,
+    stars: 4,
+  },
+  {
+    name: "Express.js",
+    percent: 70,
+    type: "Backend",
+    icon: <Network className="w-4 h-4 text-gray-300" />,
+    stars: 3,
+  },
+  {
+    name: "MySql",
+    percent: 70,
+    type: "Backend",
+    icon: <Database className="w-4 h-4 text-gray-300" />,
+    stars: 3,
+  },
+  {
+    name: "MongoDB",
+    percent: 70,
+    type: "Backend",
+    icon: <DatabaseIcon className="w-4 h-4 text-gray-300" />,
+    stars: 3,
+  },
+  {
+    name: "Php",
+    percent: 60,
+    type: "Backend",
+    icon: <Code2 className="w-4 h-4 text-gray-300" />,
+    stars: 3,
+  },
+
+  {
+    name: "Git",
+    percent: 80,
+    type: "Tools",
+    icon: <GitBranch className="w-4 h-4 text-orange-400" />,
+    stars: 3,
+  },
+  {
+    name: "GitHub",
+    percent: 80,
+    type: "Tools",
+    icon: <Github className="w-4 h-4 text-white dark:text-black" />,
+    stars: 4,
+  },
+  {
+    name: "Vite",
+    percent: 80,
+    type: "Tools",
+    icon: <Box className="w-4 h-4 text-purple-500" />,
+    stars: 4,
+  },
   
-  { name: 'Node.js', percent: 70, type: 'Backend', icon: <Braces className="w-4 h-4 text-green-500" />, stars: 4 },
-  { name: 'Express.js', percent: 20, type: 'Backend', icon: <Network className="w-4 h-4 text-gray-300" />, stars: 3 },
-  { name: 'MySql', percent: 70, type: 'Backend', icon: <Database className="w-4 h-4 text-gray-300" />, stars: 3 },
-  { name: 'Php', percent: 60, type: 'Backend', icon: <Code2 className="w-4 h-4 text-gray-300" />, stars: 3 },
-
-
-  { name: 'Git', percent: 80, type: 'Tools', icon: <GitBranch className="w-4 h-4 text-orange-400" />, stars: 3 },
-  { name: 'GitHub', percent: 80, type: 'Tools', icon: <Github className="w-4 h-4 text-white dark:text-black" />, stars: 4 },
-  { name: 'Vite', percent: 80, type: 'Tools', icon: <Box className="w-4 h-4 text-purple-500" />, stars: 4 },
-  { name: 'NPM', percent: 70, type: 'Tools', icon: <Package className="w-4 h-4 text-red-600" />, stars: 3 },
-  { name: 'VS Code', percent: 95, type: 'Tools', icon: <Laptop className="w-4 h-4 text-blue-400" />, stars: 5 },
+  {
+    name: "VS Code",
+    percent: 95,
+    type: "Tools",
+    icon: <Laptop className="w-4 h-4 text-blue-400" />,
+    stars: 5,
+  },
+  {
+    name: "Postman",
+    percent: 90,
+    type: "Tools",
+    icon: <NetworkIcon className="w-4 h-4 text-orange-500" />,
+    stars: 5,
+  },
 ];
 
 const categoryIcons = {
@@ -52,12 +157,17 @@ const categoryIcons = {
 
 const starIcons = (count) => {
   return Array.from({ length: 5 }).map((_, i) => (
-    <span key={i} className={`${i < count ? 'text-yellow-400' : 'text-gray-500'} text-xs`}>★</span>
+    <span
+      key={i}
+      className={`${i < count ? "text-yellow-400" : "text-gray-500"} text-xs`}
+    >
+      ★
+    </span>
   ));
 };
 
 function Skills() {
-  const [activeTab, setActiveTab] = useState('Frontend');
+  const [activeTab, setActiveTab] = useState("Frontend");
 
   return (
     <section
@@ -74,12 +184,14 @@ function Skills() {
       </div>
 
       <div className="flex justify-center gap-6 mb-10">
-        {['Frontend', 'Backend', 'Tools'].map((cat) => (
+        {["Frontend", "Backend", "Tools"].map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveTab(cat)}
             className={`px-4 py-2 rounded-full transition-all duration-300 text-sm font-semibold border ${
-              activeTab === cat ? 'bg-green-500 text-white' : 'border-gray-500 text-gray-300 dark:text-gray-700'
+              activeTab === cat
+                ? "bg-green-500 text-white"
+                : "border-gray-500 text-gray-300 dark:text-gray-700"
             }`}
           >
             {cat}
@@ -106,7 +218,9 @@ function Skills() {
             >
               <div className="flex items-center gap-2 mb-1">
                 {skill.icon}
-                <span className="text-sm font-medium text-gray-300 dark:text-gray-700">{skill.name}</span>
+                <span className="text-sm font-medium text-gray-300 dark:text-gray-700">
+                  {skill.name}
+                </span>
                 <span className="ml-auto text-sm font-medium text-green-400 dark:text-green-600">
                   {skill.percent}%
                 </span>

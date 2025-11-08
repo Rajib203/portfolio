@@ -42,7 +42,7 @@ function About() {
                   Why You Should Hire Me ?
                 </h2>
                 <p className='text-gray-300 text-lg leading-relaxed'>
-                  I’m a full-stack developer who builds clean, responsive, and user-friendly web apps using HTML, CSS, JavaScript, React, and jQuery.
+                  I’m a full-stack developer who builds clean, responsive, and user-friendly web apps using HTML, CSS, JavaScript, React,Node.js and jQuery.
                 </p>
                 <p className='text-gray-300 text-lg leading-relaxed'>
                   I solve problems with code, adapt quickly, and deliver fast, reliable results — making me a smart choice for your team or project.

@@ -7,8 +7,8 @@ const projects = [
     title: "Portfolio Website",
     description: "A personal portfolio built with React, Tailwind CSS, and Framer Motion for animations.",
     tech: ["React", "Tailwind CSS", "Framer Motion"],
-    live: "https://yourportfolio.com",
-    github: "https://github.com/yourusername/portfolio",
+    live: "https://portfolio-rajib203s-projects.vercel.app/",
+    github: "https://vercel.com/rajib203s-projects/todo-list-using-redux-lqoz/AUoLF4RJU6Aa61z2dWuphrvbFVS7",
   },
   {
     title: "WorldAtlas",
@@ -44,6 +44,13 @@ const projects = [
     tech: ["React", "Tailwind CSS"],
     live: "https://vercel.com/rajib203s-projects/password-generator/8rPQNT5zfiKhCrqusYRJH2towKUW",
     github: "https://github.com/Rajib203/password-generator.git",
+  },
+  {
+    title: "Resume Builder",
+    description: "I create ResumeXpert that make Automatic Resumes in good and professional styles.",
+    tech: ["React", "Node.js"],
+    live: "https://resume-builder-frontend1.onrender.com/",
+    github: "https://github.com/Rajib203/resume_builder.git",
   },
 ];
 

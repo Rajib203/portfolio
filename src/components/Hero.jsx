@@ -47,7 +47,7 @@ function Hero() {
               </h1>
 
               <p className={`text-gray-300 text-lg leading-relaxed max-w-lg transition-all duration-1000 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-                Hi, I’m <span className="text-yellow-700">Sk Rajib Uddin</span>, an aspiring full stack developer. I create responsive and interactive web apps using modern technologies like HTML, CSS, JavaScript, jQuery, and ReactJS.
+                Hi, I’m <span className="text-yellow-700">Sk Rajib Uddin</span>, an aspiring full stack developer. I create responsive and interactive web apps using modern technologies like HTML, CSS, JavaScript, jQuery,Node.js and ReactJS.
               </p>
 
               {/* Button */}
